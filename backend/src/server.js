@@ -13,6 +13,10 @@ connectDB();
 
 app.use(express.json())
 
+app.use((req, res, next) => {
+  console.group("We just got a new request")
+  next();
+})
 app.use("/api/notes", notesRoutes)
 
 app.listen(PORT, () => {
